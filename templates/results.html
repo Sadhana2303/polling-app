@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ poll.question }}</h2>
+<p>Total votes: {{ total }}</p>
+
+{% for option, votes, percent in zip(poll.options, poll.votes, percentages) %}
+<div class="result-item">
+    <strong>{{ option }} — {{ votes }} votes ({{ percent }}%)</strong>
+    <div class="bar-container">
+        <div class="bar" data-width="{{ percent }}%;"></div>
+    </div>
+</div>
+{% endfor %}
+
+<a href="{{ url_for('index') }}" class="back-link">Back to polls</a>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".bar").forEach(function (bar) {
+        const width = bar.getAttribute("data-width");
+        bar.style.width = width; // set the actual width
+    });
+});
+</script>
+
+{% endblock %}
